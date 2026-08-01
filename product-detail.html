@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดเมนู - Haru Fuwa Cafe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Cafe Menu • Dessert Detail</p>
+                <h1>รายละเอียดเมนู</h1>
+                <p>สำรวจรสชาติและความพิเศษของเมนูคาเฟ่ของเรา</p>
+            </div>
+        </header>
+
+        <nav class="top-menu clearfix">
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="products.html">เมนูทั้งหมด</a></li>
+                <li><a href="cart.html">ตะกร้าสินค้า</a></li>
+                <li><a href="confirm.html">ยืนยันการสั่งซื้อ</a></li>
+                <li><a href="#">ติดต่อเรา</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-body clearfix">
+            <aside class="side-menu">
+                <h3>หมวดหมู่เมนู</h3>
+                <ul>
+                    <li><a href="products.html#parfait">พาร์เฟต์</a></li>
+                    <li><a href="products.html#drink">เครื่องดื่ม</a></li>
+                    <li><a href="products.html#cake">เค้ก</a></li>
+                    <li><a href="products.html#bread">ขนมปัง</a></li>
+                    <li><a href="products.html#donut">โดนัท</a></li>
+                </ul>
+            </aside>
+
+            <main class="content">
+                <h2 id="detail-title">รายละเอียดเมนู</h2>
+                <div class="product-detail-wrapper clearfix" style="margin-top: 20px;">
+                    <div style="float: left; width: 40%;">
+                        <img id="detail-image" class="detail-image" src="img/ca.png" alt="เมนูคาเฟ่">
+                    </div>
+                    <div style="float: left; width: 55%; margin-left: 5%;">
+                        <h3 id="detail-name">เมนูคาเฟ่</h3>
+                        <p id="detail-price" class="price" style="font-size: 20px; color: #b55d2c; margin: 10px 0;">ราคา: 0 บาท</p>
+                        <p><strong>รายละเอียดเมนู:</strong></p>
+                        <p id="detail-description" style="margin-bottom: 15px;">กำลังโหลดข้อมูลเมนู...</p>
+                        <a href="#" id="add-to-cart-btn" class="btn" style="background-color: #d7995f;">หยิบใส่ตะกร้า</a>
+                        <a href="products.html" class="btn" style="margin-left: 8px; background-color: #8b5e3c;">กลับไปเมนู</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>ติดต่อเรา: info@harufuwacafe.com | Tel: 02-123-4567</p>
+            <p>&copy; 2026 Haru Fuwa Cafe. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const products = {
+            hatsukoi: {
+                title: 'Hatsukoi - First Love Parfait',
+                price: '129 บาท',
+                description: 'ย้อนรอยความทรงจำแสนหวานไปกับ “ฮัตสึโคอิ” (รักแรก) เมนูที่ได้แรงบันดาลใจจากความรู้สึกสดใสและน่าจดจำ นำเสนอผ่านไอศกรีมสตรอว์เบอร์รีสีชมพูเนื้อเนียนนุ่ม มอบรสชาติหวานละมุนซ่อนเปรี้ยวสดชื่น ราดด้วยซอสเบอร์รีฉ่ำๆ ที่เข้ากันอย่างลงตัว',
+                image: 'img/ic.png'
+            },
+            aoi: {
+                title: 'Aoi Blueberry Parfait',
+                price: '149 บาท',
+                description: 'เติมความสดชื่นราวกับท้องฟ้าโปร่งในฤดูร้อน! ไอศกรีมสีฟ้าพาสเทลเนื้อเนียนละมุน รสชาติหอมหวานกำลังดี ราดด้วยซอสบลูเบอร์รีโฮมเมดรสชาติเปรี้ยวอมหวานเข้มข้น ท็อปแบบจัดเต็มด้วยบลูเบอร์รีสดลูกโตที่คัดไซส์มาอย่างดี ให้เท็กซ์เจอร์กรอบเด้งชุ่มฉ่ำในทุกคำที่กัด เสิร์ฟมาในถ้วยแก้วใส ถ่ายรูปสวยสะดุดตา เป็นเมนูที่ช่วยรีเฟรชความเหนื่อยล้าได้เป็นอย่างดี',
+                image: 'img/ic2.png'
+            },
+            kuro: {
+                title: 'Kuro Crown Parfait',
+                price: '139 บาท',
+                description: 'เอาใจคนรักช็อกโกแลตด้วยความเข้มข้นระดับพรีเมียม! ไอศกรีมดาร์กช็อกโกแลตเนื้อหนึบเนียนนุ่ม รสชาติหวานน้อยแต่เข้มข้นล้ำลึกสไตล์คุโระช็อกโกแลต ราดทับด้วยซอสช็อกโกแลตฟัดจ์เยิ้มๆ เสิร์ฟพร้อมเฮเซลนัทคั่วหอมกรุ่น ทั้งแบบเต็มเมล็ดและบดกรุบกรอบ ช่วยเพิ่มเท็กซ์เจอร์เคี้ยวเพลินในทุกๆ คำ ตกแต่งด้วยใบสะระแหน่สดเพิ่มความหอมสดชื่น เป็นเมนูที่สายดาร์กต้องห้ามพลาด',
+                image: 'img/ic3.png'
+            },
+            twilight: {
+                title: 'Twilight Berry Bliss',
+                price: '75 บาท',
+                description: 'เครื่องดื่มที่ผสมผสานความหอมละมุนของนมเข้ากับความสดชื่นของเบอร์รี่และสีสันธรรมชาติจากดอกอัญชัน รสชาติเปรี้ยวอมหวาน ดื่มแล้วสดชื่น ดับกระหายได้ดี',
+                image: 'img/dr.png'
+            },
+            twotone: {
+                title: 'Two-Tone Royal Choco-Tea',
+                price: '95 บาท',
+                description: 'การจับคู่ที่ลงตัวระหว่างความหอมหวานเป็นเอกลักษณ์ของชาไทย และความเข้มข้นดุดันของโกโก้ แก้วนี้ให้พลังงานแบบจัดเต็ม เหมาะสำหรับจิบเพลินๆ เติมความตื่นตัวระหว่างสตรีมเกมลากยาว หรือตอนนั่งปั่นโปรเจกต์ดึกๆ',
+                image: 'img/dr2.png'
+            },
+            'matcha-drink': {
+                title: 'Matcha Strawberry Blossom',
+                price: '85 บาท',
+                description: 'เครื่องดื่มที่จับคู่ความเข้มข้นและกลิ่นหอมเป็นเอกลักษณ์ของชาเขียวมัทฉะ เข้ากับความเปรี้ยวอมหวานของสตรอว์เบอร์รีได้อย่างลงตัว ดื่มแล้วให้ความรู้สึกสดชื่นและผ่อนคลายในแก้วเดียว',
+                image: 'img/dr3.png'
+            },
+            'strawberry-melting': {
+                title: 'Strawberry Melting Roll',
+                price: '65 บาท',
+                description: 'เค้กโรลเนื้อชิฟฟ่อนวานิลลาสไตล์ญี่ปุ่น นุ่มละมุนดุจปุยเมฆ สอดไส้ด้วยครีมสดแท้รสละมุนและแยมสตรอว์เบอร์รีโฮมเมดซ่อนเปรี้ยว ด้านบนเคลือบด้วยซอสสตรอว์เบอร์รีเกลซสีชมพูหวานฉ่ำ ท็อปปิ้งด้วยสตรอว์เบอร์รีสดลูกโต รสชาติเปรี้ยวอมหวานลงตัว ทานคู่กับชาหรือกาแฟเข้ากันอย่างสมบูรณ์แบบ',
+                image: 'img/ca.png'
+            },
+            'blueberry-shizuku': {
+                title: 'Blueberry Shizuku Roll',
+                price: '65 บาท',
+                description: 'สัมผัสความเข้มข้นของซอสบลูเบอร์รีแท้ที่ราดเยิ้มลงบนเนื้อเค้กโรลเนื้อเบานุ่ม ภายในม้วนพันด้วยครีมสดและแยมบลูเบอร์รีเนื้อแน่น ตกแต่งด้านบนด้วยบลูเบอร์รีสดเม็ดโตและใบมินต์เพิ่มความหอมสดชื่น ให้รสชาติหวานอมเปรี้ยวและหอมกลิ่นเบอร์รีชัดเจนในทุกคำที่กัด',
+                image: 'img/ca2.png'
+            },
+            'hana-raichi': {
+                title: 'Hana Raichi Roll',
+                price: '65 บาท',
+                description: 'เค้กโรลสุดพรีเมียมที่มอบความหอมหวานชื่นใจสไตล์ทรอปิคอล เนื้อเค้กเนียนนุ่มสอดไส้ครีมสดและเนื้อลิ้นจี่ชิ้นโตเต็มคำ ด้านบนราดด้วยเกลซสีชมพูพาสเทล ตกแต่งด้วยลิ้นจี่สดปอกเปลือกและดอกไม้ทานได้ (Edible flowers) ให้ความรู้สึกหรูหรา หอมหวานสดชื่น เหมาะสำหรับเป็นของหวานในวันพิเศษ',
+                image: 'img/ca3.png'
+            },
+            'strawberry-cloud': {
+                title: 'Strawberry Cloud Croissant',
+                price: '119 บาท',
+                description: 'ครัวซองต์เนยสดอบจนกรอบนอกนุ่มใน ราดด้วยซอสสตรอว์เบอร์รีสีชมพูพาสเทลรสชาติหวานอมเปรี้ยว ท็อปปิ้งด้วยวิปครีมสดเนื้อนุ่มละมุนดั่งก้อนเมฆ และประดับด้วยสตรอว์เบอร์รีสดชิ้นโต ให้ความรู้สึกสดชื่นและหอมหวานในทุกคำที่กัด เหมาะสำหรับทานคู่กับชาผลไม้หรือกาแฟดำ',
+                image: 'img/c.png'
+            },
+            'matcha-blossom': {
+                title: 'Matcha Blossom Croissant',
+                price: '119 บาท',
+                description: 'เอาใจสายชาเขียวด้วยครัวซองต์เคลือบซอสมัทฉะสุดเข้มข้น ที่ให้รสชาติหวานมันผสานความขมปลายลิ้นอันเป็นเอกลักษณ์ ตกแต่งอย่างประณีตด้วยดอกไม้สไตล์มินิมอลและใบชา เพิ่มความหรูหราและให้กลิ่นอายความเป็นญี่ปุ่นแท้ๆ ทานคู่กับลาเต้ร้อนจะเข้ากันได้ดีเยี่ยม',
+                image: 'img/c2.png'
+            },
+            hoshizora: {
+                title: 'Hoshizora Blueberry Croissant',
+                price: '119 บาท',
+                description: 'ครัวซองต์ชิ้นโตราดด้วยซอสบลูเบอร์รีโฮมเมดสีม่วงเข้ม รสชาติเปรี้ยวอมหวานกำลังดี อัดแน่นไปด้วยผลบลูเบอร์รีสดแบบเน้นๆ ตกแต่งเพิ่มความหอมเย็นด้วยใบมิ้นต์และดอกไม้เล็กๆ ช่วยตัดความเลี่ยนของเนยฝรั่งเศสได้อย่างลงตัว ให้รสชาติที่สดชื่นและมีมิติไม่น่าเบื่อ',
+                image: 'img/c3.png'
+            },
+            'ichigo-haru': {
+                title: 'Ichigo Haru',
+                price: '59 บาท',
+                description: 'โดนัทแป้งนุ่มสไตล์โฮมเมด เคลือบแยมสตรอว์เบอร์รีรสเปรี้ยวอมหวาน ท็อปด้วย “อิจิโกะ” หรือสตรอว์เบอร์รีสดลูกโต ให้ความรู้สึกสดชื่นเหมือนฤดูใบไม้ผลิในทุกคำที่กัด',
+                image: 'img/กน.png'
+            },
+            'lychee-hanami': {
+                title: 'Lychee Hanami',
+                price: '59 บาท',
+                description: 'โดนัทเคลือบเกลซลิ้นจี่สีชมพูพาสเทล หอมหวานละมุน ตกแต่งด้วยเนื้อลิ้นจี่สดฉ่ำน้ำและดอกไม้ประดับ ให้บรรยากาศผ่อนคลายเหมือนกำลังนั่งชมดอกไม้ในสวน',
+                image: 'img/กนภ.png'
+            },
+            'matcha-ichigo': {
+                title: 'Matcha Ichigo',
+                price: '59 บาท',
+                description: 'โดนัทซอสมัทฉะเข้มข้น หอมกลิ่นชาแท้สไตล์ญี่ปุ่น ท็อปด้วยครีมสดเนื้อเนียนและสตรอว์เบอร์รีสด เป็นการผสมผสานความนุ่มลึกของชาเขียวและความสดใสของผลไม้ได้อย่างพอดี',
+                image: 'img/กนๅ.png'
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const itemKey = params.get('item') || 'hatsukoi';
+        const product = products[itemKey] || products.hatsukoi;
+
+        document.getElementById('detail-title').textContent = product.title;
+        document.getElementById('detail-name').textContent = product.title;
+        document.getElementById('detail-price').textContent = `ราคา: ${product.price}`;
+        document.getElementById('detail-description').textContent = product.description;
+        document.getElementById('detail-image').src = product.image;
+        document.getElementById('detail-image').alt = product.title;
+        document.title = `${product.title} - Haru Fuwa Cafe`;
+
+        const addToCartBtn = document.getElementById('add-to-cart-btn');
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener('click', function (event) {
+                event.preventDefault();
+                const cart = JSON.parse(localStorage.getItem('haruCart') || '[]');
+                const existingItem = cart.find(item => item.name === product.title);
+
+                if (existingItem) {
+                    existingItem.qty += 1;
+                } else {
+                    const priceValue = Number(product.price.replace(/[^0-9]/g, ''));
+                    cart.push({
+                        name: product.title,
+                        price: priceValue,
+                        qty: 1
+                    });
+                }
+
+                localStorage.setItem('haruCart', JSON.stringify(cart));
+                alert('เพิ่มลงตะกร้าสำเร็จ');
+                window.location.href = 'cart.html';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยืนยันการสั่งซื้อ - Haru Fuwa Cafe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Order Confirmed • Haru Fuwa Cafe</p>
+                <h1>ขอบคุณสำหรับการสั่งซื้อ</h1>
+                <p>คำสั่งซื้อของคุณถูกบันทึกเรียบร้อยแล้ว พร้อมรอรับประทานอย่างอร่อย</p>
+            </div>
+        </header>
+
+        <nav class="top-menu clearfix">
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="products.html">เมนูทั้งหมด</a></li>
+                <li><a href="cart.html">ตะกร้าสินค้า</a></li>
+                <li><a href="confirm.html">ยืนยันการสั่งซื้อ</a></li>
+                <li><a href="#">ติดต่อเรา</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-body clearfix">
+            <aside class="side-menu">
+                <h3>หมวดหมู่เมนู</h3>
+                <ul>
+                    <li><a href="products.html#parfait">พาร์เฟต์</a></li>
+                    <li><a href="products.html#drink">เครื่องดื่ม</a></li>
+                    <li><a href="products.html#cake">เค้ก</a></li>
+                    <li><a href="products.html#bread">ขนมปัง</a></li>
+                    <li><a href="products.html#donut">โดนัท</a></li>
+                </ul>
+            </aside>
+
+            <main class="content">
+                <div class="success-box">
+                    <h2>สั่งซื้อสำเร็จแล้ว</h2>
+                    <p>การสั่งซื้อของคุณเสร็จสมบูรณ์เรียบร้อยแล้ว</p>
+                    <p class="order-meta"><strong>เลขที่คำสั่งซื้อ:</strong> <span id="order-number"></span></p>
+                </div>
+
+                <h3>สรุปการสั่งซื้อ</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>สินค้า</th>
+                            <th>จำนวน</th>
+                            <th>ราคารวม</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-items">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #8b5e3c;">กำลังโหลดข้อมูลคำสั่งซื้อ...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 25px; text-align: center;">
+                    <a href="index.html" class="btn">กลับไปยังหน้าแรก</a>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>ติดต่อเรา: info@harufuwacafe.com | Tel: 02-123-4567</p>
+            <p>&copy; 2026 Haru Fuwa Cafe. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function formatPrice(value) {
+            return `${value.toLocaleString('th-TH')} บาท`;
+        }
+
+        const orderNumber = document.getElementById('order-number');
+        const orderItems = document.getElementById('order-items');
+
+        const cart = JSON.parse(localStorage.getItem('haruCart') || '[]');
+        const now = new Date();
+        const orderId = `#ORD-${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+        orderNumber.textContent = orderId;
+
+        if (!cart.length) {
+            orderItems.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #8b5e3c;">ยังไม่มีข้อมูลคำสั่งซื้อ</td></tr>';
+        } else {
+            let total = 0;
+            orderItems.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                return `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>${item.qty}</td>
+                        <td>${formatPrice(itemTotal)}</td>
+                    </tr>
+                `;
+            }).join('') + `
+                <tr>
+                    <td colspan="2" style="text-align: right; font-weight: bold;">ราคาสุทธิ:</td>
+                    <td style="font-weight: bold; color: #b55d2c;">${formatPrice(total)}</td>
+                </tr>`;
+        }
+
+        localStorage.removeItem('haruCart');
+    </script>
+</body>
+</html>

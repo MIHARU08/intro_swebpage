@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้า - Haru Fuwa Cafe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Your Cart • Cafe Orders</p>
+                <h1>ตะกร้าสินค้าของคุณ</h1>
+                <p>รายการเมนูที่คุณเลือกไว้จะอยู่ที่นี่</p>
+            </div>
+        </header>
+
+        <nav class="top-menu clearfix">
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="products.html">เมนูทั้งหมด</a></li>
+                <li><a href="cart.html">ตะกร้าสินค้า</a></li>
+                <li><a href="confirm.html">ยืนยันการสั่งซื้อ</a></li>
+                <li><a href="#">ติดต่อเรา</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-body clearfix">
+            <aside class="side-menu">
+                <h3>หมวดหมู่เมนู</h3>
+                <ul>
+                    <li><a href="products.html#parfait">พาร์เฟต์</a></li>
+                    <li><a href="products.html#drink">เครื่องดื่ม</a></li>
+                    <li><a href="products.html#cake">เค้ก</a></li>
+                    <li><a href="products.html#bread">ขนมปัง</a></li>
+                    <li><a href="products.html#donut">โดนัท</a></li>
+                </ul>
+            </aside>
+
+            <main class="content">
+                <h2>ตะกร้าสินค้าของคุณ</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>รายการสินค้า</th>
+                            <th>ราคาต่อชิ้น</th>
+                            <th>จำนวน</th>
+                            <th>ราคารวม</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items">
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: #8b5e3c;">ยังไม่มีรายการในตะกร้า</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top: 20px; text-align: right;">
+                    <a href="confirm.html" class="btn">ดำเนินการสั่งซื้อ</a>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>ติดต่อเรา: info@harufuwacafe.com | Tel: 02-123-4567</p>
+            <p>&copy; 2026 Haru Fuwa Cafe. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const cartItemsBody = document.getElementById('cart-items');
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem('haruCart') || '[]');
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('haruCart', JSON.stringify(cart));
+        }
+
+        function formatPrice(value) {
+            return `${value.toLocaleString('th-TH')} บาท`;
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            if (!cart.length) {
+                cartItemsBody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #8b5e3c;">ยังไม่มีรายการในตะกร้า</td></tr>';
+                return;
+            }
+
+            let total = 0;
+            cartItemsBody.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                return `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>${formatPrice(item.price)}</td>
+                        <td>${item.qty}</td>
+                        <td>${formatPrice(itemTotal)}</td>
+                    </tr>
+                `;
+            }).join('') + `
+                <tr>
+                    <td colspan="3" style="text-align: right; font-weight: bold;">ราคารวมทั้งหมด:</td>
+                    <td style="font-weight: bold; color: #b55d2c;">${formatPrice(total)}</td>
+                </tr>`;
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>
